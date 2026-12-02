@@ -1,0 +1,3 @@
+# Força LF em tudo: com CRLF (padrão do Git no Windows) o "#!/usr/bin/env python3"
+# do ./msh vira "python3\r" e o WSL não encontra o interpretador.
+* text=auto eol=lf

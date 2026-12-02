@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.msh_history
+.DS_Store

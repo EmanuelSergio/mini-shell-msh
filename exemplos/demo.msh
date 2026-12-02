@@ -1,0 +1,63 @@
+# Demonstração do msh — rode com:  ./msh exemplos/demo.msh
+# O msh não tem funções, então os títulos usam um alias (que vale a partir da linha seguinte).
+alias titulo='echo; echo -e "\e[1;33m==>\e[0m"'
+
+cd "$(mktemp -d)"
+titulo Pipes e redirecionamentos
+printf 'banana\nmaçã\nbanana\nuva\nmaçã\nbanana\n' > frutas.txt
+sort < frutas.txt | uniq -c | sort -rn > contagem.txt
+cat contagem.txt
+ls /nao-existe 2> erros.txt; echo "status do ls: $? · erro capturado: $(cat erros.txt)"
+
+titulo Heredoc, here-string e variáveis
+NOME=mundo
+cat <<FIM
+  olá, $NOME! hoje é $(date +%d/%m) e 2^10 = $((2**10))
+  pid do shell: $$ · nível do shell: $SHLVL
+FIM
+tr a-z A-Z <<< "here-string para o $NOME"
+echo "${INDEFINIDA:-valor padrão} · tamanho de NOME = ${#NOME} · float: $((10 / 4.0))"
+
+titulo Expansões: chaves, glob recursivo e til
+mkdir -p proj/src/{core,util} && touch proj/src/core/{a,b}.py proj/src/util/c.py proj/README.md
+echo arquivos .py: proj/**/*.py
+echo sequência: {1..5} {a..e} arquivo{01..03}.txt
+echo "home: ~ (entre aspas não expande) · sem aspas:" ~
+
+titulo Listas, subshell e status
+false || echo "false falhou, então o || rodou"
+true && echo "true deu certo, então o && rodou"
+(cd /; echo "no subshell estou em $(pwd)"); echo "no shell continuo em $(basename $(pwd))"
+true | false | true; echo "PIPESTATUS: $PIPESTATUS"
+sh -c 'kill -TERM $$'; echo "morto por sinal => status $? (128 + 15)"
+
+titulo Processos em segundo plano
+sleep 0.3 & echo "iniciei o job com pid $!"
+jobs
+wait; echo "wait terminou"
+
+titulo Python dentro do pipeline "(fork sem exec)"
+seq 10 | pymap 'int(x) ** 2' | py 'f"soma dos quadrados = {sum(map(int, lines))}"'
+cat frutas.txt | pyfilter 'x.startswith("b")' | py 'len(lines)'
+ls -l proj | pyfilter 'f[0].startswith("d")' | pymap 'f[-1]'
+
+titulo explain: AST e plano de syscalls
+explain 'cat < frutas.txt | sort | uniq -c > saida.txt'
+
+titulo trace: syscalls ao vivo
+trace 'echo oi | tr a-z A-Z'
+
+titulo time: tempo e recursos medidos pelo kernel
+time sh -c 'i=0; while [ $i -lt 20000 ]; do i=$((i+1)); done'
+
+titulo lsfd: descritores de um filho dentro de pipeline
+lsfd | cat
+
+titulo Comandos do grupo: quemsou, zumbi, orfao e pipecap
+quemsou | cat
+zumbi
+orfao
+pipecap
+
+titulo ulimit: o kernel mata o processo que passa de 1s de CPU
+(ulimit -t 1; py 'while 1: pass'); echo "status: $? (128 + 24 = SIGXCPU)"
