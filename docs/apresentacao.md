@@ -2,6 +2,8 @@
 
 [← voltar ao README](../README.md)
 
+Esta página é a lista rápida de comandos. Para a versão cronometrada, com falas e o que apontar em cada saída, veja o [roteiro de 15 minutos](estudo/3-roteiro-de-apresentacao.md).
+
 ## Demonstração automática
 
 ```bash

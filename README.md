@@ -68,7 +68,7 @@ mini-shell-msh/
 │   └── commands/        comandos internos (nossos.py = comandos do grupo)
 ├── tests/               62 testes automáticos
 ├── exemplos/            demo.msh e um modelo de ~/.mshrc
-├── docs/                documentação detalhada
+├── docs/                documentação detalhada e guias de estudo
 └── Dockerfile
 ```
 
@@ -86,6 +86,8 @@ python3 -m unittest discover -s tests -v
 | [Funcionalidades](docs/funcionalidades.md) | Tudo o que o shell faz, com exemplos |
 | [Arquitetura](docs/arquitetura.md) | Módulos, execução de um pipeline, mapa de syscalls e limitações |
 | [Roteiro de apresentação](docs/apresentacao.md) | Sequência de comandos para demonstrar o projeto |
+
+**Guias de estudo**, em linguagem simples: [como o shell funciona](docs/estudo/1-explicacao-do-shell.md) · [os comandos do grupo](docs/estudo/2-comandos-do-grupo.md) · [roteiro de 15 minutos com falas](docs/estudo/3-roteiro-de-apresentacao.md).
 
 ## Limitações
 
